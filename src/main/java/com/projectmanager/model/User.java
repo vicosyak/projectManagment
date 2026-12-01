@@ -24,10 +24,7 @@ public class User {
         this(null, email, passwordHash, fullName, role);
     }
 
-<<<<<<< HEAD
     /** Перевіряє, що адреса має вигляд name@company.com. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public static boolean isCorporateEmail(String email) {
         if (email == null) {
             return false;

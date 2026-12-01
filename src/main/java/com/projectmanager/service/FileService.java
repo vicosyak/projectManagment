@@ -22,10 +22,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-<<<<<<< HEAD
 /** Вкладення завдань і артефакти версій: доступ лише для учасників проєкту. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 public class FileService {
 
     public static final long MAX_FILE_SIZE = 20L * 1024 * 1024;
@@ -33,19 +30,13 @@ public class FileService {
 
     private final AttachmentRepository attachments;
     private final ArtifactRepository artifacts;
-<<<<<<< HEAD
     private final VersionRepository versions;
     private final AccessChecker access;
-=======
-    private final ProjectRepository projects;
-    private final VersionRepository versions;
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 
     public FileService(AttachmentRepository attachments, ArtifactRepository artifacts,
                        ProjectRepository projects, VersionRepository versions) {
         this.attachments = attachments;
         this.artifacts = artifacts;
-<<<<<<< HEAD
         this.versions = versions;
         this.access = new AccessChecker(projects);
     }
@@ -54,102 +45,55 @@ public class FileService {
 
     public List<Attachment> listAttachments(Project project, User actor, Task task) {
         access.requireMember(project, actor);
-=======
-        this.projects = projects;
-        this.versions = versions;
-    }
-
-
-    public List<Attachment> listAttachments(Project project, User actor, Task task) {
-        requireMember(project, actor);
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
         requireTaskInProject(project, task);
         return attachments.findByOwner(task.getId());
     }
 
     public Attachment addAttachment(Project project, User actor, Task task, Path file) {
-<<<<<<< HEAD
         access.requireMember(project, actor);
-=======
-        requireMember(project, actor);
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
         requireTaskInProject(project, task);
         return store(attachments, task.getId(), file, actor);
     }
 
     public void downloadAttachment(Project project, User actor, Task task, Attachment attachment, Path target) {
-<<<<<<< HEAD
         access.requireMember(project, actor);
-=======
-        requireMember(project, actor);
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
         requireTaskInProject(project, task);
         export(attachments, attachment, task.getId(), target);
     }
 
     public void deleteAttachment(Project project, User actor, Task task, Attachment attachment) {
-<<<<<<< HEAD
         Role role = access.requireMember(project, actor);
-=======
-        Role role = requireMember(project, actor);
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
         requireTaskInProject(project, task);
         remove(attachments, attachment, task.getId(), role, actor);
     }
 
-<<<<<<< HEAD
     // ------------------------------------------------------------ артефакти версій (Agile / RUP)
 
     public List<Artifact> listArtifacts(Project project, User actor, Version version) {
         access.requireMember(project, actor);
-=======
-
-    public List<Artifact> listArtifacts(Project project, User actor, Version version) {
-        requireMember(project, actor);
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
         requireVersionInProject(project, version);
         return artifacts.findByOwner(version.getId());
     }
 
     public Artifact addArtifact(Project project, User actor, Version version, Path file) {
-<<<<<<< HEAD
         access.requireMember(project, actor);
-=======
-        requireMember(project, actor);
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
         requireVersionInProject(project, version);
         return store(artifacts, version.getId(), file, actor);
     }
 
     public void downloadArtifact(Project project, User actor, Version version, Artifact artifact, Path target) {
-<<<<<<< HEAD
         access.requireMember(project, actor);
-=======
-        requireMember(project, actor);
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
         requireVersionInProject(project, version);
         export(artifacts, artifact, version.getId(), target);
     }
 
     public void deleteArtifact(Project project, User actor, Version version, Artifact artifact) {
-<<<<<<< HEAD
         Role role = access.requireMember(project, actor);
-=======
-        Role role = requireMember(project, actor);
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
         requireVersionInProject(project, version);
         remove(artifacts, artifact, version.getId(), role, actor);
     }
 
-<<<<<<< HEAD
     // ------------------------------------------------------------ спільна логіка
-=======
-
-    private Role requireMember(Project project, User actor) {
-        return projects.getMemberRole(project.getId(), actor.getId())
-                .orElseThrow(() -> new BusinessException("Ви не є учасником цього проєкту"));
-    }
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 
     private void requireTaskInProject(Project project, Task task) {
         if (task.getId() == null || task.getProjectId() != project.getId()) {
@@ -200,45 +144,29 @@ public class FileService {
                 .orElseThrow(() -> new BusinessException("Файл більше не існує"));
     }
 
-<<<<<<< HEAD
     private <T extends StoredFile> void export(FileRepository<T> repository, StoredFile file,
                                                int ownerId, Path target) {
-=======
-    private <T extends StoredFile> void export(FileRepository<T> repository, StoredFile file, int ownerId, Path target) {
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
         T stored = findOwned(repository, file, ownerId);
         try (OutputStream out = Files.newOutputStream(target)) {
             repository.copyContent(stored.getId(), out);
         } catch (IOException e) {
             throw new BusinessException("Не вдалося записати файл: " + e.getMessage());
         } catch (DataAccessException e) {
-<<<<<<< HEAD
-            try { Files.deleteIfExists(target); } catch (IOException ignored) { }
-=======
             try {
                 Files.deleteIfExists(target);
             } catch (IOException ignored) {
                 // неповний файл залишився — користувач побачить помилку нижче
             }
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
             throw e;
         }
     }
 
-<<<<<<< HEAD
     private <T extends StoredFile> void remove(FileRepository<T> repository, StoredFile file,
                                                int ownerId, Role role, User actor) {
         T stored = findOwned(repository, file, ownerId);
         if (role != Role.MANAGER && !actor.getId().equals(stored.getUploadedById())) {
             throw new BusinessException(
                     "Видалити файл може лише той, хто його завантажив, або менеджер проєкту");
-=======
-    private <T extends StoredFile> void remove(FileRepository<T> repository, StoredFile file, int ownerId,
-                                               Role role, User actor) {
-        T stored = findOwned(repository, file, ownerId);
-        if (role != Role.MANAGER && !actor.getId().equals(stored.getUploadedById())) {
-            throw new BusinessException("Видалити файл може лише той, хто його завантажив, або менеджер проєкту");
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
         }
         repository.delete(stored.getId());
     }

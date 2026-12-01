@@ -26,10 +26,7 @@ import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
 import javax.swing.SwingUtilities;
 
-<<<<<<< HEAD
 /** Kanban-дошка з трьома колонками. Картки можна перетягувати між колонками або переміщувати через контекстне меню. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 final class BoardPanel extends JPanel {
 
     interface Listener {
@@ -127,10 +124,7 @@ final class BoardPanel extends JPanel {
         }
     }
 
-<<<<<<< HEAD
     /** У меню доступні лише переходи, які дозволяє поточний стан завдання (патерн State). */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     private JPopupMenu buildPopup(Task task) {
         JPopupMenu menu = new JPopupMenu();
         JMenuItem edit = new JMenuItem("Редагувати / призначити виконавця…");

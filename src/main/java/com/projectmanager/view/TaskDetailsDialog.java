@@ -26,10 +26,7 @@ import javax.swing.KeyStroke;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
 
-<<<<<<< HEAD
 /** Деталі завдання та його вкладені файли: додати, зберегти на комп'ютер, видалити. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 final class TaskDetailsDialog extends JDialog {
 
     private final Project project;

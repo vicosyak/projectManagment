@@ -4,10 +4,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 
-<<<<<<< HEAD
 /** Ітерація проєкту: спринт (Agile) або ітерація певної фази (RUP). */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 public class Iteration {
 
     private static final DateTimeFormatter SHORT = DateTimeFormatter.ofPattern("dd.MM");

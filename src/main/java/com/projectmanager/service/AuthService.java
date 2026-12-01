@@ -17,13 +17,10 @@ public class AuthService {
         this.users = users;
     }
 
-<<<<<<< HEAD
     /**
      * Вхід користувача. Спершу перевіряється корпоративний домен (User.validateDomain());
      * якщо облікового запису ще немає, він створюється автоматично (перший вхід).
      */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public User login(String email, String password) throws AuthException {
         String normalized = normalize(email);
         requireCorporateDomain(normalized);

@@ -4,7 +4,6 @@ import com.projectmanager.dao.IterationRepository;
 import com.projectmanager.dao.ProjectRepository;
 import com.projectmanager.dao.TaskRepository;
 import com.projectmanager.dao.VersionRepository;
-<<<<<<< HEAD
 import com.projectmanager.model.CompositeNode;
 import com.projectmanager.model.Iteration;
 import com.projectmanager.model.Methodology;
@@ -14,38 +13,20 @@ import com.projectmanager.model.TaskFilter;
 import com.projectmanager.model.TaskLeaf;
 import com.projectmanager.model.TaskStatus;
 import com.projectmanager.model.User;
-=======
-import com.projectmanager.model.Iteration;
-import com.projectmanager.model.Methodology;
-import com.projectmanager.model.Project;
-import com.projectmanager.model.Role;
-import com.projectmanager.model.Task;
-import com.projectmanager.model.TaskFilter;
-import com.projectmanager.model.TaskStatus;
-import com.projectmanager.model.User;
-import com.projectmanager.pattern.CompositeNode;
-import com.projectmanager.pattern.TaskLeaf;
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-<<<<<<< HEAD
 /** Операції із завданнями: доступ лише для учасників, правила методології, State та Observer. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 public class TaskService {
 
     private final TaskRepository tasks;
     private final ProjectRepository projects;
     private final IterationRepository iterations;
     private final VersionRepository versions;
-<<<<<<< HEAD
     private final AccessChecker access;
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 
     public TaskService(TaskRepository tasks, ProjectRepository projects,
                        IterationRepository iterations, VersionRepository versions) {
@@ -53,39 +34,22 @@ public class TaskService {
         this.projects = projects;
         this.iterations = iterations;
         this.versions = versions;
-<<<<<<< HEAD
         this.access = new AccessChecker(projects);
     }
 
     public List<Task> loadTasks(Project project, User actor, TaskFilter filter) {
         access.requireMember(project, actor);
-=======
-    }
-
-    private Role requireMember(Project project, User actor) {
-        return projects.getMemberRole(project.getId(), actor.getId())
-                .orElseThrow(() -> new BusinessException("Ви не є учасником цього проєкту"));
-    }
-
-    public List<Task> loadTasks(Project project, User actor, TaskFilter filter) {
-        requireMember(project, actor);
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
         return tasks.getTasksByProject(project.getId()).stream()
                 .filter(filter::matches)
                 .collect(Collectors.toList());
     }
 
-<<<<<<< HEAD
     /**
      * Будує дерево Composite: проєкт → ітерації (спринти) → завдання, а також беклог.
      * У Kanban ітерацій немає, тому завдання лежать безпосередньо під проєктом.
      */
     public CompositeNode buildStructure(Project project, User actor) {
         access.requireMember(project, actor);
-=======
-    public CompositeNode buildStructure(Project project, User actor) {
-        requireMember(project, actor);
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
         Methodology methodology = project.getMethodology();
         List<Task> all = tasks.getTasksByProject(project.getId());
         CompositeNode root = new CompositeNode(CompositeNode.Type.PROJECT,
@@ -112,11 +76,7 @@ public class TaskService {
     }
 
     public Task createTask(Project project, User actor, Task task) {
-<<<<<<< HEAD
         access.requireMember(project, actor);
-=======
-        requireMember(project, actor);
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
         if (task.getProjectId() != project.getId()) {
             throw new BusinessException("Завдання належить іншому проєкту");
         }
@@ -124,29 +84,19 @@ public class TaskService {
         return tasks.saveTask(task);
     }
 
-<<<<<<< HEAD
     /** Будь-який учасник може змінити поля та призначити виконавцем іншого учасника проєкту. */
     public void updateTask(Project project, User actor, Task task) {
         access.requireMember(project, actor);
-=======
-    public void updateTask(Project project, User actor, Task task) {
-        requireMember(project, actor);
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
         validatePlanning(project, task);
         tasks.updateTask(task);
     }
 
-<<<<<<< HEAD
     /**
      * Переміщення картки: правила State → ліміт WIP (Kanban) → запис у БД →
      * зміна моделі й сповіщення Observer-ів.
      */
     public void changeStatus(Project project, User actor, Task task, TaskStatus target) {
         access.requireMember(project, actor);
-=======
-    public void changeStatus(Project project, User actor, Task task, TaskStatus target) {
-        requireMember(project, actor);
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
         if (!task.canChangeStatus(target)) {
             throw new BusinessException("Перехід «" + task.getStatus().getTitle() + "» → «"
                     + target.getTitle() + "» заборонено правилами робочого процесу");
@@ -157,11 +107,7 @@ public class TaskService {
                     + ") досягнуто. Спершу завершіть поточні завдання.");
         }
         tasks.updateTaskStatus(task.getId(), target);
-<<<<<<< HEAD
         task.changeStatus(target);   // State + сповіщення Observer-ів
-=======
-        task.changeStatus(target);
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     }
 
     private void validatePlanning(Project project, Task task) {

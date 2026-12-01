@@ -30,10 +30,7 @@ public class VersionRepository {
         }
     }
 
-<<<<<<< HEAD
     /** Версії проєкту, найновіші першими. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public List<Version> findByProject(int projectId) {
         String sql = "SELECT id, project_id, version_name FROM versions "
                 + "WHERE project_id = ? ORDER BY released_at DESC, id DESC";

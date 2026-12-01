@@ -5,10 +5,7 @@ import com.projectmanager.DatabaseManager;
 import java.sql.Connection;
 import java.sql.SQLException;
 
-<<<<<<< HEAD
 /** Виконує кілька SQL-операцій як одну транзакцію (commit або повний rollback). */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 final class Transactions {
 
     @FunctionalInterface
@@ -28,10 +25,18 @@ final class Transactions {
                 connection.commit();
                 return result;
             } catch (SQLException | RuntimeException e) {
-                connection.rollback();
+                try {
+                    connection.rollback();
+                } catch (SQLException rollbackEx) {
+                    e.addSuppressed(rollbackEx);
+                }
                 throw e;
             } finally {
-                connection.setAutoCommit(previous);
+                try {
+                    connection.setAutoCommit(previous);
+                } catch (SQLException ignored) {
+                    DatabaseManager.getInstance().close();
+                }
             }
         } catch (SQLException e) {
             throw new DataAccessException(errorMessage, e);

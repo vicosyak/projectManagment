@@ -15,10 +15,7 @@ import java.awt.image.BufferedImage;
 import java.util.List;
 import javax.swing.JPanel;
 
-<<<<<<< HEAD
 /** Картка завдання на дошці. Малюється вручну, щоб висота точно залежала від ширини колонки. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 final class CardPanel extends JPanel {
 
     private static final int PAD = 10;
@@ -58,10 +55,7 @@ final class CardPanel extends JPanel {
         repaint();
     }
 
-<<<<<<< HEAD
     /** Висота картки для заданої ширини. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     int heightFor(int width) {
         prepare(width);
         return layoutHeight;
@@ -90,10 +84,7 @@ final class CardPanel extends JPanel {
         layoutHeight = h + PAD;
     }
 
-<<<<<<< HEAD
     /** Виконавець, ітерація та реліз — одним рядком під карткою. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     private String buildFooter() {
         StringBuilder sb = new StringBuilder();
         if (task.getAssigneeName() != null) {

@@ -13,10 +13,7 @@ import javax.swing.JViewport;
 import javax.swing.Scrollable;
 import javax.swing.SwingConstants;
 
-<<<<<<< HEAD
 /** Вертикальний список карток однієї колонки; розкладка рахується за шириною області перегляду. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 final class CardListPanel extends JPanel implements Scrollable {
 
     private static final int PAD = 8;
@@ -87,10 +84,7 @@ final class CardListPanel extends JPanel implements Scrollable {
         }
     }
 
-<<<<<<< HEAD
     // ---- Scrollable ----
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     @Override public Dimension getPreferredScrollableViewportSize() { return new Dimension(DEFAULT_WIDTH, 300); }
     @Override public int getScrollableUnitIncrement(Rectangle visible, int orientation, int direction) { return 24; }
     @Override public int getScrollableBlockIncrement(Rectangle visible, int orientation, int direction) {

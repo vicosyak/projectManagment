@@ -1,9 +1,6 @@
 package com.projectmanager.model;
 
-<<<<<<< HEAD
 /** Версія (реліз) проєкту; виконувані файли версії зберігаються як Artifact. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 public class Version {
 
     private Integer id;

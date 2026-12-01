@@ -16,10 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-<<<<<<< HEAD
 /** DAO для проєктів та їхніх учасників (project_members). */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 public class ProjectRepository {
 
     private static final String SELECT_PROJECT =
@@ -30,10 +27,7 @@ public class ProjectRepository {
         return DatabaseManager.getInstance().getConnection();
     }
 
-<<<<<<< HEAD
     /** Зберігає проєкт і в тій самій транзакції додає автора до команди як менеджера. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public Project save(Project project) {
         return Transactions.execute("Не вдалося зберегти проєкт", c -> {
             String insertProject = "INSERT INTO projects (name, description, methodology, manager_id) VALUES (?, ?, ?, ?)";
@@ -59,10 +53,7 @@ public class ProjectRepository {
         });
     }
 
-<<<<<<< HEAD
     /** Проєкти, до яких користувач має доступ (він автор або доданий учасник). */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public List<Project> findAllForUser(int userId) {
         String sql = SELECT_PROJECT + "JOIN project_members pm ON pm.project_id = p.id WHERE pm.user_id = ? ORDER BY p.id";
         List<Project> result = new ArrayList<>();
@@ -110,10 +101,7 @@ public class ProjectRepository {
         }
     }
 
-<<<<<<< HEAD
     /** Роль користувача в проєкті; порожньо, якщо він не є учасником. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public Optional<Role> getMemberRole(int projectId, int userId) {
         String sql = "SELECT role FROM project_members WHERE project_id = ? AND user_id = ?";
         try (PreparedStatement ps = conn().prepareStatement(sql)) {
@@ -139,10 +127,7 @@ public class ProjectRepository {
         }
     }
 
-<<<<<<< HEAD
     /** Видаляє учасника з команди; його завдання в цьому проєкті стають непризначеними. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public boolean removeMember(int projectId, int userId) {
         return Transactions.execute("Не вдалося видалити учасника", c -> {
             try (PreparedStatement ps = c.prepareStatement(
@@ -160,10 +145,7 @@ public class ProjectRepository {
         });
     }
 
-<<<<<<< HEAD
     /** Видаляє проєкт; завдання, версії, ітерації та учасники видаляються каскадно на рівні БД. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public boolean delete(int projectId) {
         try (PreparedStatement ps = conn().prepareStatement("DELETE FROM projects WHERE id = ?")) {
             ps.setInt(1, projectId);

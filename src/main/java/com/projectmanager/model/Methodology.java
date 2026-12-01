@@ -1,9 +1,6 @@
 package com.projectmanager.model;
 
-<<<<<<< HEAD
 /** Методологія визначає, як налаштовується робочий простір проєкту. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 public enum Methodology {
 
     AGILE("Agile", "Спринт", "Спринти", true, true,
@@ -39,26 +36,17 @@ public enum Methodology {
     public boolean usesReleases()      { return usesReleases; }
     public String getDescription()     { return description; }
 
-<<<<<<< HEAD
     /** Фази RUP обов'язкові лише в RUP. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public boolean usesPhases() {
         return this == RUP;
     }
 
-<<<<<<< HEAD
     /** Жорсткі таймбокси: спринти Agile не можуть перетинатися за датами. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public boolean strictTimeboxes() {
         return this == AGILE;
     }
 
-<<<<<<< HEAD
     /** Ліміт одночасних завдань у колонці (WIP) — лише для Kanban; null — без ліміту. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public Integer getWipLimit(TaskStatus status) {
         return this == KANBAN && status == TaskStatus.IN_PROGRESS ? KANBAN_WIP_LIMIT : null;
     }

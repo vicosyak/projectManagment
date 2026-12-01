@@ -8,18 +8,12 @@ import java.util.Optional;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
-<<<<<<< HEAD
 /** Вибір файлів на диску для завантаження в систему та збереження з системи. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 final class FileDialogs {
 
     private FileDialogs() { }
 
-<<<<<<< HEAD
     /** Вибір файлу для завантаження. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     static Optional<Path> chooseFileToUpload(Component parent, String title) {
         JFileChooser chooser = new JFileChooser();
         chooser.setDialogTitle(title);
@@ -29,10 +23,7 @@ final class FileDialogs {
         return Optional.of(chooser.getSelectedFile().toPath());
     }
 
-<<<<<<< HEAD
     /** Вибір місця збереження; якщо файл існує, просить підтвердити перезапис. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     static Optional<Path> chooseTargetToSave(Component parent, String suggestedName) {
         JFileChooser chooser = new JFileChooser();
         chooser.setDialogTitle("Зберегти файл");

@@ -4,10 +4,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
-<<<<<<< HEAD
 /** Метадані файлу, що зберігається в БД (вміст завантажується окремо під час скачування). */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 public class StoredFile {
 
     private static final DateTimeFormatter WHEN = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");

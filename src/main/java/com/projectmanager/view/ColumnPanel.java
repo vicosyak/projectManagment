@@ -23,10 +23,7 @@ import javax.swing.JScrollPane;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingUtilities;
 
-<<<<<<< HEAD
 /** Колонка Kanban-дошки: заголовок, лічильник і прокручуваний список карток; приймає перетягнуті картки. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 final class ColumnPanel extends JPanel {
 
     enum Highlight { NONE, ALLOWED, DENIED }
@@ -114,10 +111,7 @@ final class ColumnPanel extends JPanel {
         repaint();
     }
 
-<<<<<<< HEAD
     /** Слухач перетягування: підсвічує колонку синім, якщо перехід дозволено станом, і червоним, якщо ні. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     private final class ColumnDropListener extends DropTargetAdapter {
 
         @Override public void dragEnter(DropTargetDragEvent e) { handle(e); }

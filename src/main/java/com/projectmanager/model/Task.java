@@ -1,31 +1,14 @@
 package com.projectmanager.model;
 
-<<<<<<< HEAD
-=======
-import com.projectmanager.pattern.TaskObserver;
-import com.projectmanager.pattern.TaskState;
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
+import com.projectmanager.model.TaskObserver;
+import com.projectmanager.model.TaskState;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-<<<<<<< HEAD
-/**
- * Завдання проєкту.
- * <ul>
- *   <li><b>Builder</b> — єдиний спосіб створення нового або відновлення збереженого завдання
- *       ({@code Task.builder(projectId, title)…build()}). Редагування існуючого завдання
- *       здійснюється через сеттери: Builder не застосовується, бо об'єкт уже є і валідний.</li>
- *   <li><b>State</b> — поточний стан ({@link TaskState}) інкапсулює допустимі переходи;
- *       {@code changeStatus()} делегує до стану та повертає кешований екземпляр нового стану.</li>
- *   <li><b>Observer</b> — після зміни статусу сповіщує зареєстрованих слухачів
- *       ({@link TaskObserver}), зокрема {@code MainFrame}, який додає запис у журнал Сповіщень.</li>
- * </ul>
- */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
+
 public class Task {
 
     private Integer id;
@@ -66,10 +49,7 @@ public class Task {
         return new Builder(projectId, title);
     }
 
-<<<<<<< HEAD
     // ---- State ----
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public TaskStatus getStatus() {
         return state.getStatus();
     }
@@ -78,18 +58,12 @@ public class Task {
         return state.canMoveTo(target);
     }
 
-<<<<<<< HEAD
     /** Статуси, у які завдання можна перемістити з поточного стану. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public Set<TaskStatus> getAllowedStatuses() {
         return Collections.unmodifiableSet(state.allowedTransitions());
     }
 
-<<<<<<< HEAD
     /** Змінює статус за правилами поточного стану; кидає IllegalStateException при забороненому переході. */
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public void changeStatus(TaskStatus newStatus) {
         TaskStatus old = state.getStatus();
         state = state.moveTo(newStatus);
@@ -101,10 +75,7 @@ public class Task {
         this.assigneeName = user.getFullName();
     }
 
-<<<<<<< HEAD
     // ---- Observer ----
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public void addObserver(TaskObserver observer) {
         if (observer != null && !observers.contains(observer)) {
             observers.add(observer);
@@ -121,10 +92,7 @@ public class Task {
         }
     }
 
-<<<<<<< HEAD
     // ---- Доступ до полів ----
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public Integer getId()            { return id; }
     public void setId(int id)         { this.id = id; }
     public int getProjectId()         { return projectId; }
@@ -157,10 +125,7 @@ public class Task {
         return "Task#" + id + "[" + title + ", " + getStatus().getTitle() + ", " + priority + "]";
     }
 
-<<<<<<< HEAD
     // ---- Builder ----
-=======
->>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public static class Builder {
         private Integer id;
         private final int projectId;

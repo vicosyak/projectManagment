@@ -26,26 +26,18 @@ import javax.swing.SwingUtilities;
 
 /**
  * Точка входу десктопного застосунку.
- * <p>
- * Порядок запуску:
- * <ol>
- *   <li>Встановлення FlatLightLaf (сучасний плаский L&amp;F для Swing).</li>
- *   <li>Перевірка підключення до MySQL; при невдачі — повідомлення і завершення.</li>
- *   <li>Відображення вікна авторизації.</li>
- * </ol>
  */
 public class Main {
 
-    private static final UserRepository      USERS       = new UserRepository();
-    private static final ProjectRepository   PROJECTS    = new ProjectRepository();
-    private static final IterationRepository ITERATIONS  = new IterationRepository();
-    private static final VersionRepository   VERSIONS    = new VersionRepository();
-    private static final TaskRepository      TASKS       = new TaskRepository();
+    private static final UserRepository       USERS       = new UserRepository();
+    private static final ProjectRepository    PROJECTS    = new ProjectRepository();
+    private static final IterationRepository  ITERATIONS  = new IterationRepository();
+    private static final VersionRepository    VERSIONS    = new VersionRepository();
+    private static final TaskRepository       TASKS       = new TaskRepository();
     private static final AttachmentRepository ATTACHMENTS = new AttachmentRepository();
-    private static final ArtifactRepository  ARTIFACTS   = new ArtifactRepository();
+    private static final ArtifactRepository   ARTIFACTS   = new ArtifactRepository();
 
     public static void main(String[] args) {
-        // FlatLaf потрібно налаштувати до будь-якого звернення до Swing
         FlatLightLaf.setup();
         Runtime.getRuntime().addShutdownHook(new Thread(() -> DatabaseManager.getInstance().close()));
         SwingUtilities.invokeLater(Main::start);
@@ -56,10 +48,11 @@ public class Main {
             DatabaseManager.getInstance().getConnection();
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null,
-                    "Не вдалося підключитися до MySQL:\n" + e.getMessage()
-                            + "\n\nПеревірте, що сервер запущено, виконано database_schema.sql,"
-                            + "\nа параметри в db.properties (url, user, password) коректні.",
-                    "Помилка підключення", JOptionPane.ERROR_MESSAGE);
+                    "Не вдалося підключитися до сервера MySQL:\n" + e.getMessage()
+                            + "\n\nПереконайтеся, що служба MySQL запущена, а файл db.properties"
+                            + "\nпоруч із програмою містить правильні адресу, логін та пароль."
+                            + "\nТаблиці бази даних створюються програмою автоматично при першому вході.",
+                    "Помилка підключення до БД", JOptionPane.ERROR_MESSAGE);
             System.exit(1);
             return;
         }
