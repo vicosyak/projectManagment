@@ -26,7 +26,10 @@ import javax.swing.JTextField;
 import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 
+<<<<<<< HEAD
 /** Діалог створення проєкту. */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 final class ProjectDialog extends JDialog {
 
     record Form(String name, String description, Methodology methodology) { }

@@ -6,7 +6,10 @@ import com.projectmanager.model.TaskStatus;
 import java.awt.Color;
 import java.awt.Font;
 
+<<<<<<< HEAD
 /** Кольори, шрифти й підписи, спільні для всіх вікон. */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 final class Theme {
 
     static final Color BOARD_BG    = new Color(0xF4F5F7);
@@ -54,7 +57,10 @@ final class Theme {
         };
     }
 
+<<<<<<< HEAD
     /** Екранує текст для вставки в HTML-мітки Swing. */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     static String html(String text) {
         return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
     }

@@ -26,7 +26,10 @@ import javax.swing.KeyStroke;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
 
+<<<<<<< HEAD
 /** Команда проєкту: менеджер додає учасників за поштою й видаляє їх; решта лише бачить склад команди. */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 final class MembersDialog extends JDialog {
 
     private final Project project;

@@ -15,7 +15,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 
+<<<<<<< HEAD
 /** Вкладення до завдань та артефакти версій. */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 public class FileController {
 
     private final FileService service;

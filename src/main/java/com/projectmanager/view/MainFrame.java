@@ -55,11 +55,14 @@ import javax.swing.JScrollPane;
 import javax.swing.KeyStroke;
 import javax.swing.SwingConstants;
 
+<<<<<<< HEAD
 /**
  * Головне вікно: вибір проєкту, команда, планування (Agile/RUP), Kanban-дошка та журнал сповіщень.
  * Одночасно є поданням для контролерів і спостерігачем (Observer) за картками.
  * Робочий простір налаштовується методологією проєкту.
  */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 public class MainFrame extends JFrame implements BoardView, ProjectView, FileView {
 
     private static final String BOARD = "board";
@@ -141,12 +144,18 @@ public class MainFrame extends JFrame implements BoardView, ProjectView, FileVie
         this.fileController = fileController;
     }
 
+<<<<<<< HEAD
     /** Завантажує проєкти користувача та дошку обраного проєкту. */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     public void loadInitialData() {
         refreshProjects(null);
     }
 
+<<<<<<< HEAD
     // ------------------------------------------------------------------ побудова інтерфейсу
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 
     private void buildUi() {
         projectCombo.setPrototypeDisplayValue(new Project("Прототип назви проєкту довжини", "", Methodology.KANBAN, 1));
@@ -278,7 +287,10 @@ public class MainFrame extends JFrame implements BoardView, ProjectView, FileVie
         });
     }
 
+<<<<<<< HEAD
     // ------------------------------------------------------------------ налаштування під методологію
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 
     private boolean isManager() {
         return activeProject != null && currentUser.getId() == activeProject.getManagerId();
@@ -288,7 +300,10 @@ public class MainFrame extends JFrame implements BoardView, ProjectView, FileVie
         return activeProject != null && activeProject.getMethodology().usesIterations();
     }
 
+<<<<<<< HEAD
     /** Kanban: потік карток із WIP-лімітом. Agile/RUP: вибір спринту/ітерації та кнопка планування й релізів. */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     private void applyMethodologyUi() {
         boolean hasProject = activeProject != null;
         boolean planning = usesIterations();
@@ -331,7 +346,10 @@ public class MainFrame extends JFrame implements BoardView, ProjectView, FileVie
         return TaskFilter.all();
     }
 
+<<<<<<< HEAD
     /** Заповнює список «Усі / Беклог / ітерації»; за замовчуванням обирає ітерацію, що йде сьогодні. */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     private void loadFilterChoices() {
         updatingFilter = true;
         try {
@@ -400,7 +418,10 @@ public class MainFrame extends JFrame implements BoardView, ProjectView, FileVie
         metricsLabel.setText(progress);
     }
 
+<<<<<<< HEAD
     // ------------------------------------------------------------------ дії користувача
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 
     private void createProject() {
         ProjectDialog.show(this).ifPresent(form ->
@@ -501,7 +522,10 @@ public class MainFrame extends JFrame implements BoardView, ProjectView, FileVie
         reloadBoard();
     }
 
+<<<<<<< HEAD
     // ------------------------------------------------------------------ оновлення даних
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 
     private void refreshProjects(Integer selectId) {
         Integer previousId = activeProject == null ? null : activeProject.getId();
@@ -532,7 +556,10 @@ public class MainFrame extends JFrame implements BoardView, ProjectView, FileVie
         }
     }
 
+<<<<<<< HEAD
     // ------------------------------------------------------------------ BoardView / ProjectView / Observer
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 
     @Override
     public void renderBoard(Map<TaskStatus, List<Task>> columns) {
@@ -608,7 +635,10 @@ public class MainFrame extends JFrame implements BoardView, ProjectView, FileVie
                 + from.getTitle() + " → " + to.getTitle());
     }
 
+<<<<<<< HEAD
     /** Повідомлення показується над активним вікном (діалогом, якщо він відкритий). */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     @Override
     public void showError(String message) {
         Window active = KeyboardFocusManager.getCurrentKeyboardFocusManager().getActiveWindow();

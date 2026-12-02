@@ -16,7 +16,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 
+<<<<<<< HEAD
 /** Керує проєктами, командою, ітераціями та релізами від імені поточного користувача. */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 public class ProjectController {
 
     private final ProjectService service;
@@ -29,7 +32,10 @@ public class ProjectController {
         this.actor = actor;
     }
 
+<<<<<<< HEAD
     /** Виконує дію; бізнес-помилки та помилки БД показуються через view, а результат — порожній. */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     private <T> Optional<T> attempt(Supplier<T> action) {
         try {
             return Optional.ofNullable(action.get());

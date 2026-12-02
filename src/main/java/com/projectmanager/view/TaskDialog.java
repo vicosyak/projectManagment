@@ -35,10 +35,13 @@ import javax.swing.JTextField;
 import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 
+<<<<<<< HEAD
 /**
  * Діалог створення або редагування завдання. Виконавцем можна обрати будь-кого з команди проєкту;
  * поля «Спринт/Ітерація» та «Реліз» показуються лише для методологій, які їх підтримують.
  */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 final class TaskDialog extends JDialog {
 
     record Form(String title, String description, TaskPriority priority,
@@ -196,7 +199,10 @@ final class TaskDialog extends JDialog {
         dispose();
     }
 
+<<<<<<< HEAD
     /** existing == null — створення нового завдання, інакше редагування існуючого. */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     static Optional<Form> show(Component owner, Project project, List<ProjectMember> members,
                                List<Iteration> iterations, List<Version> versions, User currentUser,
                                Task existing, Integer defaultIterationId) {

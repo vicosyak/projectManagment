@@ -7,7 +7,10 @@ import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.Base64;
 
+<<<<<<< HEAD
 /** Хешування паролів: PBKDF2-HMAC-SHA256 з унікальною сіллю. Формат: iterations:salt:hash. */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 public final class PasswordHasher {
 
     private static final int ITERATIONS = 120_000;

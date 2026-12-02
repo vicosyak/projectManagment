@@ -15,7 +15,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+<<<<<<< HEAD
 /** DAO для таблиці tasks: усі запити параметризовані (PreparedStatement). */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 public class TaskRepository {
 
     private static final String SELECT =

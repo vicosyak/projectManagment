@@ -17,10 +17,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+<<<<<<< HEAD
 /**
  * Спільний DAO для файлів у БД (вкладення завдань і артефакти версій).
  * Назви таблиці й колонки задаються лише підкласами-константами, не користувацьким введенням.
  */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 public abstract class FileRepository<T extends StoredFile> {
 
     private final String table;

@@ -1,9 +1,15 @@
 package com.projectmanager.view;
 
 import com.projectmanager.model.TaskStatus;
+<<<<<<< HEAD
 import com.projectmanager.model.CompositeNode;
 import com.projectmanager.model.ProjectComponent;
 import com.projectmanager.model.TaskLeaf;
+=======
+import com.projectmanager.pattern.CompositeNode;
+import com.projectmanager.pattern.ProjectComponent;
+import com.projectmanager.pattern.TaskLeaf;
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 
 import java.awt.BorderLayout;
 import java.awt.Component;
@@ -25,7 +31,10 @@ import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeCellRenderer;
 import javax.swing.tree.DefaultTreeModel;
 
+<<<<<<< HEAD
 /** Дерево «проєкт → ітерації → завдання» з прогресом кожного рівня (відображення структури Composite). */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 final class StructureDialog extends JDialog {
 
     private StructureDialog(Window owner, ProjectComponent root) {
@@ -56,7 +65,10 @@ final class StructureDialog extends JDialog {
         setLocationRelativeTo(owner);
     }
 
+<<<<<<< HEAD
     /** Перетворює дерево Composite на модель JTree й розгортає всі вузли. */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
     static JTree buildTree(ProjectComponent root) {
         JTree tree = new JTree(new DefaultTreeModel(toNode(root)));
         tree.setRootVisible(true);

@@ -18,7 +18,10 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
+<<<<<<< HEAD
 /** Вікно авторизації. */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 public class LoginFrame extends JFrame implements LoginView {
 
     private final JTextField emailField = new JTextField(24);

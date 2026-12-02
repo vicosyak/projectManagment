@@ -38,9 +38,12 @@ import javax.swing.KeyStroke;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
 
+<<<<<<< HEAD
 /**
  * Планування для Agile та RUP. Вкладка 0 — спринти/ітерації, вкладка 1 — релізи та їхні виконувані файли (артефакти).
  */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 final class PlanningDialog extends JDialog {
 
     static final int TAB_ITERATIONS = 0;
@@ -98,7 +101,10 @@ final class PlanningDialog extends JDialog {
         setLocationRelativeTo(owner);
     }
 
+<<<<<<< HEAD
     // ------------------------------------------------------------ ітерації
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 
     private JPanel buildIterationsTab() {
         JList<Iteration> list = new JList<>(iterationModel);
@@ -177,7 +183,10 @@ final class PlanningDialog extends JDialog {
         }
     }
 
+<<<<<<< HEAD
     // ------------------------------------------------------------ релізи та артефакти
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 
     private JPanel buildReleasesTab() {
         versionList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);

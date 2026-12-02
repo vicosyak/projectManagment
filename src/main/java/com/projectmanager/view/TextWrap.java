@@ -4,7 +4,10 @@ import java.awt.FontMetrics;
 import java.util.ArrayList;
 import java.util.List;
 
+<<<<<<< HEAD
 /** Перенесення тексту за словами за реальною шириною шрифту. */
+=======
+>>>>>>> 483078238387f4a3f12072c3122e6119e7ae2e96
 final class TextWrap {
 
     private TextWrap() { }
